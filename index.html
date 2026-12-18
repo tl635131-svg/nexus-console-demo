@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexus Console (demo): AI office bots for distributors</title>
+  <meta name="description" content="Interactive demo: a Setup bot creates office bots, each with its own live screen. Watch them work, talk to them, approve and take control.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nexus Console (demo)">
+  <meta property="og:description" content="AI office bots for distribution companies: live screens, voice, approvals and take control. Simulated demo.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0b2a27">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-banner">Demo · simulated bots and sample data · no real company systems are connected</div>
+  <div class="shell">
+    <nav class="side" aria-label="Main">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#14b8a6"/><path d="M9 22V10l14 12V10" stroke="#06201d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Nexus</b><small>Console</small></div>
+      </div>
+      <button class="setup-cta" data-setup>
+        <span class="pulse"></span> Setup bot
+      </button>
+      <div class="nav">
+        <a href="#team" data-view="team"><span class="ic" data-icon="team"></span>Team</a>
+        <a href="#live" data-view="live"><span class="ic" data-icon="screens"></span>Live screens</a>
+        <a href="#queue" data-view="queue"><span class="ic" data-icon="queue"></span>Work queue</a>
+        <a href="#approvals" data-view="approvals"><span class="ic" data-icon="check"></span>Approvals <em class="count" id="navCount" hidden>0</em></a>
+        <a href="#results" data-view="results"><span class="ic" data-icon="chart"></span>Results</a>
+        <a href="#rules" data-view="rules"><span class="ic" data-icon="rules"></span>Rules</a>
+      </div>
+      <div class="company">
+        <div class="co-av">MR</div>
+        <div><b>Maple Ridge Distribution</b><small>Demo company · Ontario</small></div>
+      </div>
+    </nav>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <h1 id="viewTitle">Team</h1>
+          <p id="viewSub" class="sub"></p>
+        </div>
+        <div class="top-actions">
+          <button class="pill amber" id="needsYou" hidden></button>
+          <button class="btn ghost" id="pauseAll">Pause all</button>
+          <button class="btn primary" data-setup><span class="ic" data-icon="plus"></span>Add a bot</button>
+        </div>
+      </header>
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <!-- Setup bot drawer -->
+  <aside class="drawer" id="setup" aria-label="Setup bot" hidden>
+    <header class="drawer-head">
+      <div class="sb-av"><span class="ic" data-icon="spark"></span></div>
+      <div class="grow"><b>Setup bot</b><small>Tell me the job. I create the bot.</small></div>
+      <label class="switch" title="Speak replies out loud"><input type="checkbox" id="voiceToggle" checked><span></span>Voice</label>
+      <button class="icon-btn" data-close-setup aria-label="Close"><span class="ic" data-icon="x"></span></button>
+    </header>
+    <div class="msgs" id="setupMsgs"></div>
+    <form class="chat-in" id="setupForm">
+      <button type="button" class="mic" id="setupMic" aria-label="Speak"><span class="ic" data-icon="mic"></span></button>
+      <input id="setupInput" autocomplete="off" placeholder="Type, or press the mic and speak…">
+      <button class="btn primary sm">Send</button>
+    </form>
+  </aside>
+
+  <!-- Focus view -->
+  <div class="focus-wrap" id="focus" hidden>
+    <div class="focus" role="dialog" aria-modal="true" aria-labelledby="fName">
+      <header class="focus-head">
+        <div class="av lg" id="fAv"></div>
+        <div class="grow"><b id="fName"></b><small id="fRole"></small></div>
+        <span class="chip" id="fStatus"></span>
+        <button class="icon-btn" id="fClose" aria-label="Close"><span class="ic" data-icon="x"></span></button>
+      </header>
+      <div class="focus-body">
+        <div class="focus-main">
+          <div class="control-banner" id="fBanner" hidden>
+            <span class="ic" data-icon="hand"></span>
+            <span><b>You are in control.</b> The bot has stopped and is watching. Type or click on its screen, then press <b>Give back</b>.</span>
+          </div>
+          <div class="appr-bar" id="fAppr" hidden></div>
+          <div class="screen-fit focus-screen" id="fScreen"></div>
+          <div class="focus-ctrl">
+            <button class="btn" id="fTalk"><span class="ic" data-icon="mic"></span>Talk</button>
+            <button class="btn" id="fControl"><span class="ic" data-icon="hand"></span>Take control</button>
+            <button class="btn" id="fPause"><span class="ic" data-icon="pause"></span>Pause</button>
+            <button class="btn ghost" id="fSkip"><span class="ic" data-icon="skip"></span>Skip this item</button>
+          </div>
+          <p class="focus-now" id="fNow"></p>
+        </div>
+        <aside class="focus-side">
+          <div class="panel-title">Talk to <span id="fName2"></span></div>
+          <div class="chat" id="fChat"></div>
+          <form class="chat-in" id="fForm">
+            <button type="button" class="mic" id="fMic" aria-label="Speak"><span class="ic" data-icon="mic"></span></button>
+            <input id="fInput" autocomplete="off" placeholder="Ask what it is doing, or give a rule…">
+            <button class="btn primary sm">Send</button>
+          </form>
+          <div class="panel-title">Activity</div>
+          <ol class="log" id="fLog"></ol>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
